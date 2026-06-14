@@ -183,7 +183,7 @@ export default function App() {
         <div style={{ marginBottom: 32 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
             <div style={S.logoDot} />
-            <span style={{ fontWeight: 700, fontSize: 14, color: "#64748b" }}>GROCERY</span>
+            <span style={{ fontWeight: 700, fontSize: 14, color: "#64748b" }}>PHOEBE</span>
           </div>
           <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.5px", margin: "0 0 6px" }}>Bienvenue</h1>
           <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>Listes de courses partagées en temps réel.</p>
@@ -203,7 +203,7 @@ export default function App() {
   if (screen === "home") return (
     <div style={S.page}>
       <div style={S.topbar}>
-        <div style={S.logo}><div style={S.logoDot} /> GROCERY</div>
+        <div style={S.logo}><div style={S.logoDot} /> <PHOEBE></PHOEBE></div>
         <div style={S.pill}>{userName}</div>
       </div>
 
