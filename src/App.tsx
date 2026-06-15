@@ -54,7 +54,11 @@ export default function App() {
     const load = async () => {
       try {
         const r = await window.storage.get("user-data");
-        if (r?.value) { const d = JSON.parse(r.value); setUserName(d.name || ""); setMyLists(d.lists || []); }
+        if (r?.value) { 
+          const d = JSON.parse(r.value); 
+          setUserName(d.name || ""); 
+          setMyLists(d.lists || []); 
+        }
       } catch {}
     };
     load();
@@ -99,10 +103,19 @@ export default function App() {
     return () => clearInterval(interval);
   }, [screen, activeList]);
 
+  // 🛠️ FIX 1 : On change d'écran correctement et on capture les erreurs de sauvegarde
   const handleSetName = async () => {
     if (!nameInput.trim()) return;
-    setUserName(nameInput.trim());
-    await saveUser(nameInput.trim(), myLists);
+    const cleanName = nameInput.trim();
+    setUserName(cleanName);
+    
+    try {
+      await saveUser(cleanName, myLists);
+    } catch (e) {
+      console.error("Erreur de sauvegarde", e);
+    }
+    
+    setScreen("home");
   };
 
   const createList = async () => {
@@ -203,7 +216,8 @@ export default function App() {
   if (screen === "home") return (
     <div style={S.page}>
       <div style={S.topbar}>
-        <div style={S.logo}><div style={S.logoDot} /> <PHOEBE></PHOEBE></div>
+        {/* 🛠️ FIX 2 : Remplacement de <PHOEBE> par du texte pour éviter le crash */}
+        <div style={S.logo}><div style={S.logoDot} /> PHOEBE</div>
         <div style={S.pill}>{userName}</div>
       </div>
 
